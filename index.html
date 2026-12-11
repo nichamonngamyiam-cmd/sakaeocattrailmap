@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SA KAEO CAT TRAIL — Hand-Crafted Postcard Studio & Cat Route Map</title>
+
+  <!-- Google Fonts: Mali, Kanit, Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:wght@300;400;500;600;700&family=Mali:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Real Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- html2canvas & Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <link href="style.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Full-Screen Hand-Drawn Cat Wallpaper Layers -->
+  <div class="full-screen-kitty-wallpaper" id="fullScreenKittyWallpaper" aria-hidden="true"></div>
+  <div class="full-screen-kitty-wallpaper-offset" id="fullScreenKittyWallpaperOffset" aria-hidden="true"></div>
+
+  <!-- Colorful Welcome Splash with Standing Cat & Start Journey Button -->
+  <div id="welcomeSplash" class="welcome-splash">
+    <div class="welcome-card">
+      <div class="welcome-pill-top">🌸 SA KAEO CAT TRAIL • สระแก้ว</div>
+
+      <div class="standing-cat-stage">
+        <!-- Hand-Crafted Standing Cat Welcoming Visitors -->
+        <svg class="standing-cat-svg" viewBox="0 0 180 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tail -->
+          <path d="M126 164 C156 154, 164 118, 146 106" stroke="#3b2419" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M126 164 C156 154, 164 118, 146 106" stroke="#ff9ebb" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Standing Legs & Shoes/Paws -->
+          <rect x="64" y="156" width="18" height="38" rx="9" fill="#fffdf9" stroke="#3b2419" stroke-width="3.5"/>
+          <rect x="98" y="156" width="18" height="38" rx="9" fill="#fffdf9" stroke="#3b2419" stroke-width="3.5"/>
+          <ellipse cx="73" cy="195" rx="14" ry="8" fill="#ff5c8a" stroke="#3b2419" stroke-width="3.2"/>
+          <ellipse cx="107" cy="195" rx="14" ry="8" fill="#ff5c8a" stroke="#3b2419" stroke-width="3.2"/>
+          <!-- Standing Torso / Sweater -->
+          <path d="M56 104 C56 94, 124 94, 124 104 L130 162 C130 168, 50 168, 50 162 Z" fill="#fff3b0" stroke="#3b2419" stroke-width="3.5"/>
+          <circle cx="90" cy="126" r="5" fill="#ff5c8a"/>
+          <circle cx="90" cy="144" r="5" fill="#2ec4b6"/>
+          <!-- Waving Left Arm -->
+          <path d="M58 110 C34 102, 24 82, 34 68" stroke="#3b2419" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M58 110 C34 102, 24 82, 34 68" stroke="#fffdf9" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+          <circle cx="34" cy="66" r="9" fill="#fffdf9" stroke="#3b2419" stroke-width="3"/>
+          <!-- Greeting Right Arm -->
+          <path d="M122 110 C142 120, 148 136, 136 146" stroke="#3b2419" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M122 110 C142 120, 148 136, 136 146" stroke="#fffdf9" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+          <circle cx="135" cy="147" r="8.5" fill="#fffdf9" stroke="#3b2419" stroke-width="3"/>
+          <!-- Collar & Bell -->
+          <path d="M62 98 Q90 109 118 98" stroke="#e01e5a" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="90" cy="107" r="7" fill="#ffd166" stroke="#3b2419" stroke-width="2.5"/>
+          <!-- Ears -->
+          <path d="M52 54 L44 16 L78 38 Z" fill="#fffdf9" stroke="#3b2419" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M56 48 L51 25 L71 39 Z" fill="#ff8fab"/>
+          <path d="M128 54 L136 16 L102 38 Z" fill="#fffdf9" stroke="#3b2419" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M124 48 L129 25 L109 39 Z" fill="#ff8fab"/>
+          <!-- Head -->
+          <ellipse cx="90" cy="68" rx="46" ry="37" fill="#fffdf9" stroke="#3b2419" stroke-width="3.5"/>
+          <!-- Cute Bow -->
+          <path d="M114 36 L101 28 L101 44 Z" fill="#ff5c8a" stroke="#3b2419" stroke-width="2.5"/>
+          <path d="M114 36 L127 28 L127 44 Z" fill="#ff5c8a" stroke="#3b2419" stroke-width="2.5"/>
+          <circle cx="114" cy="36" r="4.5" fill="#ffd166" stroke="#3b2419" stroke-width="2.2"/>
+          <!-- Happy Eyes -->
+          <circle cx="72" cy="67" r="6.5" fill="#2b1d12"/>
+          <circle cx="108" cy="67" r="6.5" fill="#2b1d12"/>
+          <circle cx="70" cy="64" r="2.3" fill="#ffffff"/>
+          <circle cx="106" cy="64" r="2.3" fill="#ffffff"/>
+          <!-- Cheeks -->
+          <ellipse cx="58" cy="76" rx="8" ry="4.8" fill="#ff8fab" opacity="0.7"/>
+          <ellipse cx="122" cy="76" rx="8" ry="4.8" fill="#ff8fab" opacity="0.7"/>
+          <!-- Nose & Smile -->
+          <polygon points="86,73 94,73 90,78" fill="#ff5c8a"/>
+          <path d="M81 82 Q85.5 88 90 81 Q94.5 88 99 82" stroke="#3b2419" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Whiskers -->
+          <line x1="36" y1="68" x2="54" y2="70" stroke="#3b2419" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="36" y1="77" x2="54" y2="76" stroke="#3b2419" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="126" y1="70" x2="144" y2="68" stroke="#3b2419" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="126" y1="76" x2="144" y2="77" stroke="#3b2419" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="cat-speech-bubble">เหมียว~ ยินดีต้อนรับสู่เส้นทางน้องแมวสระแก้ว พร้อมออกเดินทางหรือยังครับ? 🐾</div>
+      </div>
+
+      <h1 class="welcome-title">SA KAEO CAT TRAIL</h1>
+      <p class="welcome-subtitle">
+        สำรวจเส้นทางถนนรูปน้องแมว 6 จุดในจังหวัดสระแก้ว อัปโหลดรูปเช็กอินด้วยตัวเอง
+        แล้วปลดล็อกโปสการ์ดที่ระลึกสุดน่ารัก!
+      </p>
+
+      <div class="welcome-form-grid">
+        <div class="welcome-input-group">
+          <label for="splashTripName">🎀 ชื่อทริป / ชื่อของคุณ</label>
+          <input type="text" id="splashTripName" value="ทริปตามหาน้องแมวสระแก้ว" placeholder="กรอกชื่อทริป..." />
+        </div>
+        <div class="welcome-input-group">
+          <label for="splashTripDate">📅 วันที่เดินทาง</label>
+          <input type="date" id="splashTripDate" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-start-journey" onclick="startJourneyFromSplash()">
+        🐾 เริ่มต้นการเดินทาง
+      </button>
+    </div>
+  </div>
+
+  <!-- Place Field Guide Detail Modal -->
+  <div id="placeDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-cat-trio" id="detailModalCatBox"></div>
+      <h2 class="modal-title" id="detailModalTitle">รายละเอียดสถานที่</h2>
+      <p class="modal-desc" id="detailModalSub">ตำแหน่งบนเส้นทางน้องแมว</p>
+      <div class="detail-box-list" id="detailModalContent"></div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn-candy btn-berry" style="flex: 1;" id="detailModalUploadBtn">
+          📸 อัปโหลดรูปจุดนี้
+        </button>
+        <button type="button" class="btn-candy btn-sky" style="flex: 1;" onclick="closePlaceDetailModal()">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="kitty-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <div class="real-cat-hero-ring">
+          <img id="heroCatImg" src="" alt="Sa Kaeo Cat Guide" />
+          <span class="hero-badge-pill">MEOW TRAIL</span>
+        </div>
+        <div>
+          <h1 class="brand-title">SA KAEO CAT TRAIL</h1>
+          <div class="brand-tagline">🐾 6 จุดเช็กอิน • 1 ความทรงจำสุดน่ารัก จ.สระแก้ว</div>
+        </div>
+      </div>
+
+      <div class="trip-bar-card">
+        <div class="trip-input-group">
+          <label for="tripNameInput">✨ ชื่อทริป / นักท่องเที่ยว</label>
+          <input type="text" id="tripNameInput" value="ทริปตามหาน้องแมวสระแก้ว" placeholder="กรอกชื่อทริป..." oninput="syncTripInfo()" />
+        </div>
+        <div class="trip-input-group">
+          <label for="tripDateInput">📅 วันที่เดินทาง</label>
+          <input type="date" id="tripDateInput" onchange="syncTripInfo()" />
+        </div>
+        <div class="trip-btn-group">
+          <button type="button" class="btn-candy btn-butter" onclick="fillAllSamplePhotos()">
+            🖼️ เติมรูปตัวอย่างครบ 6 จุด
+          </button>
+          <button type="button" class="btn-candy btn-sky" onclick="openWelcomeSplash()">
+            🐱 หน้าต้อนรับ
+          </button>
+          <button type="button" class="btn-candy btn-mint" onclick="resetAllData()">
+            🔄 รีเซ็ต
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Cat Squad Bar -->
+    <div class="cat-squad-bar">
+      <div class="cat-squad-chips" id="catSquadChips"></div>
+      <div style="font-family: 'Mali', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--brown-sub);">
+        📍 เส้นทางจริงสระแก้ว: ปางสีดา → พระปรง → ละลุ → สด๊กก็อกธม → โรงเกลือ → เขาฉกรรจ์
+      </div>
+    </div>
+
+    <!-- 6-Point Cat Route Anatomy & Travel Field Guide -->
+    <section class="route-anatomy-card">
+      <div class="route-anatomy-title">
+        <span>🐱 โครงสร้างเส้นทางถนนรูปน้องแมว 6 จุดในจังหวัดสระแก้ว (แตะการ์ดเพื่อเช็กอิน หรือกดดูข้อมูลจุดแวะพัก)</span>
+        <span style="font-size: 0.84rem; color: var(--brown-sub);">A → B → C → D → E → F</span>
+      </div>
+      <div class="route-anatomy-grid" id="routeAnatomyGrid"></div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="progress-card">
+      <div class="progress-header">
+        <div class="progress-title">🐾 ความคืบหน้าภารกิจปลดล็อกโปสการ์ดแมวน้อย</div>
+        <div class="progress-badge" id="progressText">เช็กอินแล้ว 0 / 6 สถานที่</div>
+      </div>
+      <div class="runner-track">
+        <div class="runner-rail">
+          <div class="runner-fill" id="catTrackFill"></div>
+        </div>
+        <div class="runner-cat-avatar" id="catWalkerBox">
+          <img id="catWalkerImg" src="" alt="Cat Runner" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Dashboard -->
+    <div class="dashboard-columns">
+
+      <!-- Left: Map -->
+      <section class="map-card-box">
+        <div class="map-card-header">
+          <h2 class="map-card-title">🗺️ แผนที่จริงสระแก้วเส้นทางรูปน้องแมว</h2>
+          <div class="map-pills">
+            <span class="map-pill">🔵 เส้นทางถนนจริง A–F</span>
+            <span class="map-pill">🌿 ภูมิประเทศครบทุกโซน</span>
+          </div>
+        </div>
+
+        <div class="map-viewport-box">
+          <div class="built-in-terrain-layer" id="mainBuiltInTerrain"></div>
+          <div id="realCatMap"></div>
+        </div>
+
+        <div class="map-hint-box">
+          <span>💡 <strong>แตะหมุด A–F บนแผนที่จริง</strong> เพื่ออัปโหลดรูปสถานที่นั้นได้เลย พิกัดและเส้นทางถนนคงตามต้นฉบับเป๊ะ!</span>
+          <button type="button" class="btn-candy btn-mint" style="padding: 6px 12px; font-size: 0.82rem;" onclick="recenterAllMaps()">
+            🎯 จัดกึ่งกลางแผนที่
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: 6 Check-in Photo Missions -->
+      <section class="missions-panel-box">
+        <div class="missions-head-row">
+          <h2 class="missions-panel-title">📸 ภารกิจสะสมตราประทับ 6 สถานที่</h2>
+          <span style="font-size: 0.84rem; color: var(--brown-sub);">ครบ 6 จุดเพื่อปลดล็อก!</span>
+        </div>
+
+        <div class="missions-grid" id="missionsGrid"></div>
+      </section>
+
+    </div>
+
+    <!-- Postcard Preview, Distinct Theme & Motif Studio -->
+    <section class="postcard-section-box" id="postcardSection">
+      <div class="postcard-header-bar">
+        <div>
+          <h2 class="postcard-heading-title">💌 โปสการ์ดที่ระลึก SA KAEO CAT TRAIL (สตูดิโอตกแต่งไม่ซ้ำใคร)</h2>
+          <p style="font-size: 0.88rem; color: var(--brown-sub); margin-top: 2px;" id="postcardStatusHint">
+            สะสมรูปเช็กอินครบทั้ง 6 สถานที่เพื่อปลดล็อกโปสการ์ดแมวน้อยและดาวน์โหลดเป็นไฟล์ PNG!
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-candy btn-berry" id="downloadPostcardBtn" style="font-size: 0.98rem; padding: 11px 22px;" onclick="downloadPostcardPNG()">
+            ⬇️ ดาวน์โหลดโปสการ์ด (PNG)
+          </button>
+        </div>
+      </div>
+
+      <!-- Postcard Theme, Motif, Sticker & Greeting Studio Toolbar -->
+      <div class="postcard-studio-toolbar">
+        <div class="studio-row">
+          <div class="studio-group">
+            <span class="studio-label">🎨 เลือกธีม (สี + ลายแมว + กรอบ/ป้ายไม่ซ้ำกัน):</span>
+            <button type="button" class="studio-chip-btn theme-btn active" data-theme="appleKitty" onclick="setPostcardTheme('appleKitty')">
+              <span class="theme-swatch-dot" style="background: #f9c2cf;"></span> ชมพูแอปเปิลคิตตี้
+            </button>
+            <button type="button" class="studio-chip-btn theme-btn" data-theme="peachSketch" onclick="setPostcardTheme('peachSketch')">
+              <span class="theme-swatch-dot" style="background: #ffd6ba;"></span> พีชสเก็ตช์ตาราง
+            </button>
+            <button type="button" class="studio-chip-btn theme-btn" data-theme="berryPolka" onclick="setPostcardTheme('berryPolka')">
+              <span class="theme-swatch-dot" style="background: #f48fb1;"></span> เบอร์รีจุดโพลก้า
+            </button>
+            <button type="button" class="studio-chip-btn theme-btn" data-theme="creamConstellation" onclick="setPostcardTheme('creamConstellation')">
+              <span class="theme-swatch-dot" style="background: #fff3b0;"></span> ครีมกลุ่มดาวเหมียว
+            </button>
+            <button type="button" class="studio-chip-btn theme-btn" data-theme="matchaBotanical" onclick="setPostcardTheme('matchaBotanical')">
+              <span class="theme-swatch-dot" style="background: #b7e4c7;"></span> มัทฉะใบไม้ & เหมียว
+            </button>
+            <button type="button" class="studio-chip-btn theme-btn" data-theme="sodaRibbon" onclick="setPostcardTheme('sodaRibbon')">
+              <span class="theme-swatch-dot" style="background: #bde0fe;"></span> ฟ้าโซดาโบว์เหมียว
+            </button>
+            <button type="button" class="studio-chip-btn theme-btn" data-theme="lavenderRetro" onclick="setPostcardTheme('lavenderRetro')">
+              <span class="theme-swatch-dot" style="background: #e2cfea;"></span> ม่วงเรโทรกรอบคู่
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-row">
+          <div class="studio-group">
+            <span class="studio-label">✨ สติกเกอร์ตกแต่ง:</span>
+            <button type="button" class="studio-chip-btn sticker-btn active" data-sticker="kitty" onclick="setPostcardStickerPack('kitty')">
+              🐱 แก๊งเหมียว & หัวใจ
+            </button>
+            <button type="button" class="studio-chip-btn sticker-btn" data-sticker="sparkle" onclick="setPostcardStickerPack('sparkle')">
+              ⭐ ดาววิ้ง & ดอกไม้
+            </button>
+            <button type="button" class="studio-chip-btn sticker-btn" data-sticker="clean" onclick="setPostcardStickerPack('clean')">
+              🎀 มินิมอล
+            </button>
+          </div>
+
+          <div class="studio-group">
+            <span class="studio-label">💬 ข้อความคาดหัว:</span>
+            <input type="text" class="studio-greeting-input" id="pcGreetingInput" value="6 จุดเช็กอิน • 1 ความทรงจำสุดน่ารัก จังหวัดสระแก้ว" oninput="updatePostcardGreeting()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="postcard-lock-gate locked" id="postcardGate">
+
+        <!-- Lock Overlay -->
+        <div class="lock-screen-overlay" id="lockScreenOverlay">
+          <div class="lock-badge-circle">🔒</div>
+          <div class="lock-heading-th">โปสการ์ดแมวน้อยยังไม่ปลดล็อค</div>
+          <p class="lock-subtext-th">
+            คุณต้องสะสมตราประทับและอัปโหลดรูปให้ครบทั้ง 6 สถานที่ท่องเที่ยวสระแก้วก่อน
+            จึงจะสามารถสร้างและดาวน์โหลดโปสการ์ดได้
+          </p>
+          <div class="lock-counter-pill" id="lockCounterPill">
+            🐾 เหลืออีก 6 จุดเช็กอิน
+          </div>
+        </div>
+
+        <!-- Scrollable Postcard Canvas -->
+        <div class="postcard-scroll-wrapper" id="postcardScrollWrapper">
+          <div id="postcardCanvas">
+
+            <div class="pc-pattern-overlay" id="pcPatternOverlay"></div>
+            <div class="pc-inner-lace-frame"></div>
+            <div class="pc-scrapbook-stickers" id="pcScrapbookStickers"></div>
+
+            <div class="pc-postmark-stamp">
+              <svg width="108" height="62" viewBox="0 0 108 62" fill="none">
+                <circle cx="30" cy="31" r="25" stroke="#8c2d46" stroke-width="2" stroke-dasharray="3 2"/>
+                <circle cx="30" cy="31" r="19" stroke="#8c2d46" stroke-width="1.2"/>
+                <text x="30" y="29" font-family="Fredoka, sans-serif" font-size="8" font-weight="700" fill="#8c2d46" text-anchor="middle">SA KAEO</text>
+                <text x="30" y="39" font-family="Fredoka, sans-serif" font-size="7" font-weight="700" fill="#8c2d46" text-anchor="middle">CAT POST</text>
+                <path d="M58 20 Q69 15 80 20 T102 20" stroke="#8c2d46" stroke-width="1.7" fill="none"/>
+                <path d="M58 31 Q69 26 80 31 T102 31" stroke="#8c2d46" stroke-width="1.7" fill="none"/>
+                <path d="M58 42 Q69 37 80 42 T102 42" stroke="#8c2d46" stroke-width="1.7" fill="none"/>
+              </svg>
+            </div>
+
+            <div class="pc-cat-photo-medallion" style="top: 16px; right: 166px; width: 50px; height: 50px; transform: rotate(8deg);">
+              <img id="pcMedallion2" src="" alt="Cat Medallion 2" />
+            </div>
+            <div class="pc-cat-photo-medallion" style="bottom: 14px; left: 26px; width: 50px; height: 50px; transform: rotate(-6deg);">
+              <img id="pcMedallion3" src="" alt="Cat Medallion 3" />
+            </div>
+            <div class="pc-cat-photo-medallion" style="bottom: 14px; right: 26px; width: 50px; height: 50px; transform: rotate(6deg);">
+              <img id="pcMedallion4" src="" alt="Cat Medallion 4" />
+            </div>
+
+            <div class="pc-stamp-left">
+              <div class="pc-stamp-left-inner">
+                <img id="pcStampLeftImg" src="" alt="Sa Kaeo Stamp" />
+                <div class="pc-stamp-left-caption">SA KAEO<br/>THAILAND</div>
+              </div>
+            </div>
+
+            <div class="pc-stamp-right">
+              <div class="pc-stamp-right-inner">
+                <img id="pcStampRightImg" src="" alt="Kitty Stamp" />
+                <div class="pc-stamp-right-badge">CAT TRAIL</div>
+              </div>
+            </div>
+
+            <div class="pc-header-block">
+              <svg class="pc-cat-ears-svg" viewBox="0 0 260 40" fill="none">
+                <path d="M52 37 L72 5 L102 33" fill="#fff" stroke="#462618" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M62 33 L73 14 L91 31" fill="#ffb3c6"/>
+                <path d="M158 33 L188 5 L208 37" fill="#fff" stroke="#462618" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M169 31 L187 14 L198 33" fill="#ffb3c6"/>
+              </svg>
+              <div class="pc-title-display">
+                <span>
+                  <span class="pc-title-green">SA KAEO</span>
+                  <span class="pc-title-red">CAT TRAIL</span>
+                </span>
+              </div>
+              <div>
+                <div class="pc-subtitle-banner">
+                  <span>🐾 <span id="pcSubtitleText">6 จุดเช็กอิน • 1 ความทรงจำสุดน่ารัก จังหวัดสระแก้ว</span> 🐾</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pc-body-columns">
+              <div class="pc-polaroid-col" id="pcLeftCol"></div>
+
+              <div class="pc-center-map-wrap">
+                <div class="pc-ear-left"></div>
+                <div class="pc-ear-right"></div>
+                <div class="pc-center-map-frame" id="pcCenterMapFrame">
+                  <div class="built-in-terrain-layer" id="postcardBuiltInTerrain"></div>
+                  <div class="postcard-exact-route-layer" id="postcardExactRouteLayer"></div>
+                  <div class="pc-real-cat-pill">
+                    <img id="pcMascotPillImg" src="" alt="Meow Guide" />
+                    <span style="font-family: 'Mali', sans-serif; font-weight: 700; font-size: 13px; color: var(--pink-deep);">แก๊งเหมียวสระแก้ว 🐾</span>
+                  </div>
+                  <div class="pc-route-stat-pill">
+                    🛣️ 6 จุดเช็กอิน • ~215 กม.
+                  </div>
+                </div>
+              </div>
+
+              <div class="pc-polaroid-col" id="pcRightCol"></div>
+            </div>
+
+            <div class="pc-footer-row">
+              <div class="pc-footer-pill">
+                <span>📷 ทริปของ: <strong class="pc-footer-val" id="pcTripNameDisplay">ทริปตามหาน้องแมวสระแก้ว</strong></span>
+                <span>•</span>
+                <span>📅 วันที่เดินทาง: <strong class="pc-footer-val" id="pcTripDateDisplay">1 ธันวาคม 2569</strong></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastBanner" class="toast-banner"></div>
+</body>
+</html>
